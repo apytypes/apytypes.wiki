@@ -8,7 +8,7 @@ All user documentation for APyTypes is found in a single location: https://apyty
 
 Make an editable Python installation of APyTypes using the `-e` flag during the first installation of APyTypes. This can be done by running the following command inside the project directory:
 ```bash
-python3 -m pip install --no-build-isolation --no-deps -vv -e .
+python -m pip install --no-build-isolation --no-deps -vv -e .
 ```
 
 Then, rebuild only parts of APyTypes that need rebuilding:
