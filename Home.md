@@ -11,12 +11,4 @@ Make an editable Python installation of APyTypes using the `-e` flag during the 
 python -m pip install --no-build-isolation --no-deps -vv -e .
 ```
 
-Then, rebuild only parts of APyTypes that need rebuilding:
-```bash
-ninja -C build/cp3*
-```
-
-Or rebuild APyTypes followed by running the test suite:
-```bash
-ninja -C build/cp3* && python3 -m pytest lib/test
-```
+Re-running this command will only build the parts of APyTypes that need re-building.
