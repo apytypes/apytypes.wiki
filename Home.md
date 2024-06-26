@@ -13,9 +13,9 @@ python -m pip install --no-build-isolation --no-deps -vv -e .
 
 Re-running this command will only build the parts of APyTypes that need re-building.
 
-Add this testing job step at the end of `.github/workflows/publish-test-pypi.yml`:
-
 ## I want to test some changes to the publishing job
+
+Add this testing job step at the end of `.github/workflows/publish-test-pypi.yml`:
 
 ```yml
   # TESTING:
