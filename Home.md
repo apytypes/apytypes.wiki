@@ -12,3 +12,35 @@ python -m pip install --no-build-isolation --no-deps -vv -e .
 ```
 
 Re-running this command will only build the parts of APyTypes that need re-building.
+
+Add this testing job step at the end of `.github/workflows/publish-test-pypi.yml`:
+
+## I want to test some changes to the publishing job
+
+```yml
+  # TESTING:
+  publish-to-testpypi:
+    name: Publish to TestPyPI 📦
+    needs:
+    - build-wheel
+    - build-sdist
+    runs-on: ubuntu-latest
+    environment:
+      name: testpypi
+      url: https://test.pypi.org/p/apytypes/
+    permissions:
+      id-token: write  # IMPORTANT: mandatory for trusted publishing
+    steps:
+    - name: Download all the distributions
+      uses: actions/download-artifact@v4
+      with:
+        pattern: apytypes-dist-*
+        path: dist
+        merge-multiple: true
+    - name: Publish distribution 📦 to TestPyPI
+      uses: pypa/gh-action-pypi-publish@release/v1
+      with:
+        repository-url: https://test.pypi.org/legacy/
+        skip-existing: true  # Skip if already published this exact version
+
+```
