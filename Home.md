@@ -1,8 +1,7 @@
-Welcome to the APyTypes wiki!
-
-## User documentation
+## 🛑 User documentation 🛑
 
 All user documentation for APyTypes is found in a single location: https://apytypes.github.io/apytypes/
+This Wiki is dedicated to APyTypes developers.
 
 ## I do not want to rebuild the entire project from source during development
 
@@ -13,38 +12,6 @@ python -m pip install --no-build-isolation --no-deps -vv -e .
 
 Re-running this command will only build the parts of APyTypes that need re-building.
 
-## I want to test some changes to the publishing job
-
-Add this testing job step at the end of `.github/workflows/publish-test-pypi.yml`:
-
-```yml
-  # TESTING:
-  publish-to-testpypi:
-    name: Publish to TestPyPI 📦
-    needs:
-    - build-wheel
-    - build-sdist
-    runs-on: ubuntu-latest
-    environment:
-      name: testpypi
-      url: https://test.pypi.org/p/apytypes/
-    permissions:
-      id-token: write  # IMPORTANT: mandatory for trusted publishing
-    steps:
-    - name: Download all the distributions
-      uses: actions/download-artifact@v4
-      with:
-        pattern: apytypes-dist-*
-        path: dist
-        merge-multiple: true
-    - name: Publish distribution 📦 to TestPyPI
-      uses: pypa/gh-action-pypi-publish@release/v1
-      with:
-        repository-url: https://test.pypi.org/legacy/
-        skip-existing: true  # Skip if already published this exact version
-
-```
-
 ## I want to make a debugging build of APyTypes using `pip`
 
 More info from [mesonbuild.com/meson-python](https://mesonbuild.com/meson-python/how-to-guides/debug-builds.html):
@@ -53,4 +20,13 @@ More info from [mesonbuild.com/meson-python](https://mesonbuild.com/meson-python
 
 ```bash
 pip install -e . --no-build-isolation -Csetup-args=-Dbuildtype=debug -Cbuild-dir=build-dbg
+```
+
+## I want to profile some APyTypes benchmarks using Flamegraph
+
+Tested on Ubuntu 24.04
+```
+sysctl kernel.perf_event_paranoid=3
+python3 -m pip install --config-settings=setup-args="-Dbuildtype=debugoptimized" .
+flamegraph -- python3 ./bench.py
 ```
