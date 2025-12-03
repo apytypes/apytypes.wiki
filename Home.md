@@ -30,3 +30,12 @@ sysctl kernel.perf_event_paranoid=3
 python3 -m pip install --config-settings=setup-args="-Dbuildtype=debugoptimized" .
 flamegraph -- python3 ./bench.py
 ```
+
+## Debug APyTypes using GDB
+```
+cd ${APYTYPES_TOP}
+python3 -m pip install -v . --no-build-isolation -Csetup-args=-Dbuildtype=debug -Cbuild-dir=build-dbg
+gdb
+GDB #> exec-file python3
+GDB #> symbol-file venv/lib/python3.12/site-packages/apytypes/_apytypes.cpython-312-x86_64-linux-gnu.so
+```
